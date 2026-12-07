@@ -113,10 +113,10 @@ body.mouse .navbtn{opacity:.85}
 /* lite mode: posters instead of video, no ambient loops */
 .lite .slide>video.bg{display:none}
 .lite .marquee .track{animation:none!important}
-.lite .ambient,.lite .cube,.lite .pk{animation:none!important}
+.lite .ambient,.lite .cube{animation:none!important}
 @media (prefers-reduced-motion:reduce){
 	.slide.on .rv{animation:fd .4s both}
-	.ambient,.marquee .track,.cube,.pk{animation:none!important}
+	.ambient,.marquee .track,.cube{animation:none!important}
 }
 
 /* ---------- 01 cover ---------- */
@@ -255,22 +255,86 @@ body.mouse .navbtn{opacity:.85}
 .lite .pp-blk::after,.lite .pp-steps .now u{animation:none!important}
 @media (prefers-reduced-motion:reduce){.pp-blk::after,.pp-steps .now u{animation:none!important}}
 
-/* ---------- BI pipeline ---------- */
-.pipe{position:relative;margin-top:150px;height:330px}
-.pipe .ln{position:absolute;top:79px;right:12%;left:12%;height:2px;background:linear-gradient(to left,var(--bi-d),var(--bi-l))}
-.pipe .pk{position:absolute;top:74px;right:12%;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(94,234,212,.25);
-	animation:pk 4.5s cubic-bezier(.45,0,.55,1) infinite}
-.pipe .pk.b{animation-delay:-1.5s}.pipe .pk.c{animation-delay:-3s}
-@keyframes pk{from{transform:translateX(0);opacity:0}8%{opacity:1}92%{opacity:1}to{transform:translateX(-1230px);opacity:0}}
-.pipe .nodes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
-.node{display:flex;flex-direction:column;align-items:center;text-align:center}
-.node .c{width:160px;height:160px;border-radius:50%;display:grid;place-items:center;font-size:60px;color:var(--bi-l);background:#03110F;border:2px solid var(--bi);position:relative;z-index:1}
-.node h3{font-size:34px;font-weight:800;margin-top:34px;line-height:1.55}
-.node p{font-size:21px;color:var(--muted);margin-top:8px;line-height:1.6;max-width:290px}
-.do4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}
-.do{border-top:2px solid var(--line2);padding-top:24px;display:flex;gap:18px}
-.do b{font-size:40px;font-weight:900;color:var(--bi-l);line-height:1}
-.do span{font-size:27px;font-weight:700;line-height:1.55}
+/* ---------- BI "what we do": four stage windows (messy → clean → KPIs → dashboard → decision) ---------- */
+.bw{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:44px;margin-top:70px}
+.bw-win{position:relative;height:330px;border-radius:22px;background:linear-gradient(to bottom,#06110F,#040908);border:1px solid rgba(20,184,166,.28);overflow:hidden;padding:20px}
+.bw-st .bn{font-size:21px;font-weight:800;color:var(--bi-l);margin-top:28px}
+.bw-st h3{font-size:30px;font-weight:800;line-height:1.5;margin-top:4px}
+.bw-ar{position:absolute;top:143px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;z-index:2;background:#000;border:1.5px solid var(--bi);color:var(--bi-l);font-size:22px}
+.bw-ar svg{animation:bwnudge 1.8s ease-in-out infinite}
+@keyframes bwnudge{50%{transform:translateX(-5px)}}
+/* 1 · gather + clean */
+.bw-src{display:flex;gap:8px;direction:ltr;justify-content:center}
+.bw-src span{font-size:14px;font-weight:700;color:var(--ink2);border:1px solid var(--line2);border-radius:8px;padding:3px 10px}
+.bw-tbl{position:absolute;top:80px;left:50%;margin-left:-151px;display:grid;grid-template-columns:repeat(5,54px);gap:8px}
+.bw-tbl i{position:relative;height:22px;border-radius:6px;background:var(--c)}
+.bw-tbl i::after{content:'';position:absolute;inset:0;border-radius:inherit;background:#0F3D38;box-shadow:inset 0 0 0 1px rgba(94,234,212,.4)}
+.bw-tbl i.h::after{background:#5EEAD4}
+.slide.on .bw-tbl i{animation:bwgather 1.2s var(--ease) both;animation-delay:calc(var(--k) * 30ms + 1000ms)}
+@keyframes bwgather{from{transform:translate(var(--x),var(--y)) rotate(var(--r))}to{transform:none}}
+.slide.on .bw-tbl i::after{animation:fd .6s both;animation-delay:calc(var(--k) * 25ms + 2100ms)}
+.bw-junk{position:absolute;width:54px;height:22px;border-radius:6px;background:rgba(248,113,113,.3);border:1px dashed #F87171;opacity:0}
+.slide.on .bw-junk{animation:bwjunk 2s var(--ease) both;animation-delay:1000ms}
+@keyframes bwjunk{0%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}50%{opacity:1;transform:none}100%{opacity:0;transform:scale(.2)}}
+.bw-ok{position:absolute;bottom:20px;left:0;right:0;margin:auto;width:max-content;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:#86EFAC}
+.bw-ok svg{font-size:16px}
+.slide.on .bw-ok{animation:rv .8s var(--ease) both;animation-delay:2.5s}
+/* 2 · KPIs per industry (cycles every 3s) */
+.bw-tabs{display:flex;gap:8px;justify-content:center}
+.bw-tabs span{position:relative;z-index:0;font-size:16px;font-weight:700;color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:4px 16px}
+.bw-tabs span::before{content:'';position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--bi-d);border:1px solid var(--bi-l);opacity:0}
+.bw-tabs span.a::before{opacity:1}
+.bw-kpis{position:absolute;top:76px;left:20px;right:20px;bottom:20px}
+.bw-set{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;opacity:0}
+.bw-set.a{opacity:1}
+.bw-set>div{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-radius:12px;background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.22)}
+.bw-set span{font-size:18px;color:var(--ink2)}
+.bw-set b{font-size:22px;font-weight:800;color:var(--bi-l);white-space:nowrap}
+.bw-set small{font-size:15px;font-weight:700}
+.slide.on .bw-set{animation:bwcyc 9s linear infinite both;animation-delay:calc(var(--q) * 3s + 1.4s)}
+.slide.on .bw-tabs span::before{animation:bwcyct 9s linear infinite both;animation-delay:calc(var(--q) * 3s + 1.4s)}
+@keyframes bwcyc{0%{opacity:0;transform:translateY(10px)}4%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes bwcyct{0%{opacity:0}4%,30%{opacity:1}34%,100%{opacity:0}}
+/* 3 · dashboard assembles */
+.bw-dh{display:flex;justify-content:space-between;align-items:flex-start}
+.bw-dh b{font-size:40px;font-weight:900;line-height:1;margin-left:8px}
+.bw-dh span{font-size:17px;color:var(--muted)}
+.bw-dh em{font-style:normal;font-size:16px;font-weight:800;color:#86EFAC;background:rgba(34,197,94,.14);border-radius:999px;padding:4px 12px}
+.bw-dash{display:flex;align-items:flex-end;gap:16px;margin-top:22px;height:200px}
+.bw-bars{position:relative;flex:1;height:170px;display:flex;align-items:flex-end;gap:7px;direction:ltr;border-bottom:1px solid var(--line2)}
+.bw-bars i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(to top,var(--bi-d),var(--bi));transform-origin:bottom}
+.slide.on .bw-bars i{animation:bar 1s var(--ease) both;animation-delay:calc(var(--k) * 80ms + 2300ms)}
+.bw-bars svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bw-bars path{fill:none;stroke:#FDE68A;stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1}
+.slide.on .bw-bars path{animation:bwdraw 1.2s ease-out both;animation-delay:3s}
+@keyframes bwdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.bw-donut{width:110px;height:110px;flex:none;align-self:center;transform:rotate(-90deg)}
+.bw-donut circle{fill:none;stroke-width:12}
+.bw-donut .trk{stroke:rgba(255,255,255,.08)}
+.bw-donut .val{stroke:var(--bi-l);stroke-linecap:round;stroke-dasharray:68 32}
+.bw-donut text{transform:rotate(90deg);transform-origin:50px 50px;fill:var(--ink);font:800 20px 'Yekan Bakh';text-anchor:middle}
+.slide.on .bw-donut .val{animation:bwdonut 1.4s var(--ease) both;animation-delay:2.6s}
+@keyframes bwdonut{from{stroke-dasharray:0 100}}
+/* 4 · decision turns the trend */
+.bw-chart{display:block;width:100%;height:190px;margin-top:14px;overflow:visible}
+.bw-chart path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bw-chart .gd{stroke:rgba(255,255,255,.06);stroke-width:1}
+.bw-chart .dn{stroke:#F87171;stroke-width:4;stroke-dasharray:1}
+.bw-chart .upl{stroke:var(--bi-l);stroke-width:4;stroke-dasharray:1}
+.bw-chart .mk{stroke:rgba(255,255,255,.45);stroke-width:2;stroke-dasharray:5 6}
+.bw-chart .dt,.bw-chart .dr{fill:var(--bi-l);transform-box:fill-box;transform-origin:center}
+.bw-chart .dr{fill:none;stroke:var(--bi-l);stroke-width:2;opacity:0}
+.slide.on .bw-chart .dn{animation:bwdraw .9s ease-in both;animation-delay:3.2s}
+.slide.on .bw-chart .mk{animation:fd .5s both;animation-delay:4s}
+.slide.on .bw-chart .upl{animation:bwdraw 1.1s ease-out both;animation-delay:4.3s}
+.slide.on .bw-chart .dt,.s-bw.on .bw-st:nth-child(4) .bw-dh em{animation:vpop .6s both;animation-delay:5.3s}
+.slide.on .bw-chart .dr{animation:bwring 2.4s ease-out 6s infinite}
+@keyframes bwring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(3.2)}}
+.bw-tag{position:absolute;bottom:16px;left:0;right:0;margin:auto;width:max-content;font-size:15px;font-weight:700;color:var(--ink);background:#000;border:1px solid var(--line2);border-radius:999px;padding:3px 12px}
+.slide.on .bw-tag{animation:fd .5s both;animation-delay:4.1s}
+.lite .bw-ar svg,.lite .bw-chart .dr{animation:none!important}
+.static .bw-tabs span::before,.static .bw-tbl i::after{animation:none!important}
+@media (prefers-reduced-motion:reduce){.bw-ar svg,.bw-set,.bw-tabs span::before{animation:none!important}}
 
 /* ---------- BI pains ---------- */
 .pains{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:120px}
@@ -710,20 +774,59 @@ body.mouse .navbtn{opacity:.85}
 </section>
 
 <!-- 09-bi-what.html -->
-<section class="slide" data-title="هوش تجاری · کار ما" data-sec="bi">
+<section class="slide s-bw" data-title="هوش تجاری · کار ما" data-sec="bi">
 	<div class="pad">
 		<div class="kicker rv" style="--i:0;--k:var(--bi)"><span class="dot"></span>هوش تجاری</div>
 		<h2 class="t rv" style="--i:1">از منبع داده تا داشبورد مدیریتی</h2>
-		<div class="pipe rv fade" style="--i:3">
-			<div class="ln"></div><div class="pk"></div><div class="pk b"></div><div class="pk c"></div>
-			<div class="nodes">
-				<div class="node rv" style="--i:4"><div class="c"><svg class="ic"><use href="#i-db"/></svg></div><h3>تجمیع، پاک‌سازی و<br>تحلیل داده‌ها</h3></div>
-				<div class="node rv" style="--i:5"><div class="c"><svg class="ic"><use href="#i-target"/></svg></div><h3>شناسایی شاخص‌های کلیدی<br>عملکرد مرتبط با هر صنعت</h3></div>
-				<div class="node rv" style="--i:6"><div class="c"><svg class="ic"><use href="#i-chart"/></svg></div><h3>ساخت داشبوردهای<br>مدیریتی</h3></div>
-				<div class="node rv" style="--i:7"><div class="c"><svg class="ic"><use href="#i-bolt"/></svg></div><h3>حل چالش‌های کسب‌وکارها<br>به‌وسیلهٔ داده‌ها</h3></div>
+		<!-- four stages, right → left; each window tells its step: messy → clean → KPIs → dashboard → decision -->
+		<div class="bw">
+			<div class="bw-st rv" style="--i:3">
+				<div class="bw-win">
+					<div class="bw-src"><span class="en">SQL Server</span><span class="en">Oracle</span><span class="en">Excel</span></div>
+					<div class="bw-tbl"><i class="h" style="--k:0;--x:35px;--y:-52px;--r:31deg;--c:#F59E0B"></i><i class="h" style="--k:1;--x:-93px;--y:47px;--r:-46deg;--c:#3B82F6"></i><i class="h" style="--k:2;--x:-101px;--y:39px;--r:-16deg;--c:#F59E0B"></i><i class="h" style="--k:3;--x:-86px;--y:21px;--r:37deg;--c:#F59E0B"></i><i class="h" style="--k:4;--x:-7px;--y:-67px;--r:38deg;--c:#F59E0B"></i><i style="--k:5;--x:-67px;--y:-33px;--r:-55deg;--c:#EC4899"></i><i style="--k:6;--x:73px;--y:-78px;--r:-14deg;--c:#F59E0B"></i><i style="--k:7;--x:-62px;--y:-16px;--r:37deg;--c:#8B5CF6"></i><i style="--k:8;--x:-70px;--y:56px;--r:8deg;--c:#EC4899"></i><i style="--k:9;--x:-38px;--y:-64px;--r:-22deg;--c:#3B82F6"></i><i style="--k:10;--x:-81px;--y:50px;--r:-54deg;--c:#EC4899"></i><i style="--k:11;--x:-100px;--y:68px;--r:-18deg;--c:#64748B"></i><i style="--k:12;--x:88px;--y:108px;--r:10deg;--c:#64748B"></i><i style="--k:13;--x:102px;--y:2px;--r:6deg;--c:#8B5CF6"></i><i style="--k:14;--x:-38px;--y:88px;--r:-8deg;--c:#F59E0B"></i><i style="--k:15;--x:23px;--y:44px;--r:56deg;--c:#3B82F6"></i><i style="--k:16;--x:99px;--y:-17px;--r:-52deg;--c:#F59E0B"></i><i style="--k:17;--x:84px;--y:-48px;--r:17deg;--c:#8B5CF6"></i><i style="--k:18;--x:120px;--y:17px;--r:-60deg;--c:#F59E0B"></i><i style="--k:19;--x:30px;--y:-3px;--r:19deg;--c:#EC4899"></i><i style="--k:20;--x:124px;--y:58px;--r:46deg;--c:#F59E0B"></i><i style="--k:21;--x:-83px;--y:-21px;--r:51deg;--c:#F59E0B"></i><i style="--k:22;--x:-99px;--y:97px;--r:9deg;--c:#EC4899"></i><i style="--k:23;--x:98px;--y:-18px;--r:28deg;--c:#3B82F6"></i><i style="--k:24;--x:-119px;--y:28px;--r:20deg;--c:#8B5CF6"></i></div>
+					<b class="bw-junk" style="left:18px;top:120px;--x:-60px;--y:-70px;--r:30deg"></b><b class="bw-junk" style="left:250px;top:96px;--x:90px;--y:-60px;--r:-40deg"></b><b class="bw-junk" style="left:40px;top:190px;--x:-80px;--y:70px;--r:55deg"></b><b class="bw-junk" style="left:240px;top:200px;--x:70px;--y:80px;--r:-25deg"></b>
+					<div class="bw-ok"><svg class="ic"><use href="#i-check"/></svg>۱۲٬۴۰۸ ردیف یکپارچه</div>
+				</div>
+				<div class="bn">۰۱</div><h3>تجمیع، پاک‌سازی و<br>تحلیل داده‌ها</h3>
 			</div>
+			<div class="bw-st rv" style="--i:4">
+				<div class="bw-win">
+					<div class="bw-tabs"><span class="a" style="--q:0">پخش</span><span style="--q:1">تولید</span><span style="--q:2">فلزات</span></div>
+					<div class="bw-kpis"><div class="bw-set a" style="--q:0"><div><span>گردش موجودی</span><b>۸٫۴ بار</b></div><div><span>دورهٔ وصول مطالبات</span><b>۴۲ روز</b></div><div><span>سهم فروش نقدی</span><b>۶۱٪</b></div></div><div class="bw-set" style="--q:1"><div><span>راندمان خط تولید</span><b>۸۷٪</b></div><div><span>نرخ ضایعات</span><b>۲٫۳٪</b></div><div><span>توقفات ماهانه</span><b>۱۴ ساعت</b></div></div><div class="bw-set" style="--q:2"><div><span>تناژ تولید</span><b>۳۸۰ هزار تن</b></div><div><span>نرخ بهره‌برداری</span><b>۹۱٪</b></div><div><span>مصرف ویژهٔ انرژی</span><b>۴۲۰ <small class="en">kWh/t</small></b></div></div></div>
+				</div>
+				<div class="bn">۰۲</div><h3>شناسایی شاخص‌های کلیدی<br>عملکرد مرتبط با هر صنعت</h3>
+			</div>
+			<div class="bw-st rv" style="--i:5">
+				<div class="bw-win">
+					<div class="bw-dh"><div><b>۴۸۶</b><span>میلیارد ریال فروش</span></div><em>▲ ۱۲٪</em></div>
+					<div class="bw-dash">
+						<div class="bw-bars"><i style="--k:0;height:42%"></i><i style="--k:1;height:58%"></i><i style="--k:2;height:50%"></i><i style="--k:3;height:71%"></i><i style="--k:4;height:64%"></i><i style="--k:5;height:86%"></i><i style="--k:6;height:78%"></i>
+							<svg viewBox="0 0 200 150" preserveAspectRatio="none"><path pathLength="1" d="M14 96 L42 78 L71 86 L100 56 L128 64 L157 30 L186 40"/></svg></div>
+						<svg class="bw-donut" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" class="trk"/><circle cx="50" cy="50" r="38" class="val" pathLength="100"/><text x="50" y="57">۶۸٪</text></svg>
+					</div>
+				</div>
+				<div class="bn">۰۳</div><h3>ساخت داشبوردهای<br>مدیریتی</h3>
+			</div>
+			<div class="bw-st rv" style="--i:6">
+				<div class="bw-win">
+					<div class="bw-dh"><div><span>حاشیهٔ سود</span></div><em>▲ ۱۸٪</em></div>
+					<svg class="bw-chart" viewBox="0 0 300 170">
+						<path class="gd" d="M0 40H300M0 85H300M0 130H300"/>
+						<path class="dn" pathLength="1" d="M10 52 L55 66 L100 78 L150 112"/>
+						<path class="mk" d="M150 8V166"/>
+						<path class="upl" pathLength="1" d="M150 112 L195 84 L240 58 L288 24"/>
+						<circle class="dr" cx="288" cy="24" r="6"/><circle class="dt" cx="288" cy="24" r="6"/>
+					</svg>
+					<div class="bw-tag">تصمیم داده‌محور</div>
+				</div>
+				<div class="bn">۰۴</div><h3>حل چالش‌های کسب‌وکارها<br>به‌وسیلهٔ داده‌ها</h3>
+			</div>
+			<div class="bw-ar rv fade" style="--i:7;right:378px"><svg class="ic"><use href="#i-arrow"/></svg></div>
+			<div class="bw-ar rv fade" style="--i:7;right:799px"><svg class="ic"><use href="#i-arrow"/></svg></div>
+			<div class="bw-ar rv fade" style="--i:7;right:1220px"><svg class="ic"><use href="#i-arrow"/></svg></div>
 		</div>
 	</div>
+	<div class="sample">نمونهٔ نمایشی با داده‌های فرضی</div>
 </section>
 
 <!-- 10-bi-pains.html -->
