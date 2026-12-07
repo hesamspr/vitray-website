@@ -6,6 +6,7 @@
 <title>ویترای — راهکارهای هوش تجاری و مدیریت داده‌محور</title>
 <meta name="description" content="معرفی ویترای و راهکارهای پلکس، هوش تجاری، پالس و دانا">
 <meta name="theme-color" content="#000000">
+<link rel="preload" as="image" href="assets/video/loop-cover.jpg">
 <style>
 /* Vitray web demo deck — 1920×1080 stage scaled to the viewport.
    Performance rules (mid-range laptops): heavy visuals are pre-rendered MP4 loops (motion/deck-loops);
@@ -386,6 +387,10 @@ body.mouse .navbtn{opacity:.85}
 .olabel{display:block;font-size:64px;font-weight:900;margin-top:10px;letter-spacing:2px}
 .lite .s-olap .flow path,.lite .live b{animation:none!important}
 
+/* download progress (progressive loader): a faint line under the slide progress, gone when everything is in */
+.chrome .buf{position:absolute;right:0;top:0;height:100%;width:0;background:rgba(255,255,255,.16);transition:width .5s ease,opacity 1s ease}
+.chrome .buf.done{opacity:0}
+
 </style>
 </head>
 <body>
@@ -474,11 +479,11 @@ body.mouse .navbtn{opacity:.85}
 			<div class="rule rv grow" style="--i:2"></div>
 		</div>
 	</div>
-	<div class="rows rv fade" style="--i:4"><div class="row"><div class="lab">غذایی، آشامیدنی و کالاهای مصرفی</div><div class="marquee"><div class="track" style="--dur:109s"><div class="tile"><img src="assets/customers/food-01-haraz.png" alt=""></div><div class="tile"><img src="assets/customers/food-02-pak-dairy.png" alt=""></div><div class="tile"><img src="assets/customers/food-03-damavand.png" alt=""></div><div class="tile"><img src="assets/customers/food-04-coca-cola.png" alt=""></div><div class="tile"><img src="assets/customers/food-05-behnoosh.png" alt=""></div><div class="tile"><img src="assets/customers/food-06-alima.png" alt=""></div><div class="tile"><img src="assets/customers/food-07-mahsham.png" alt=""></div><div class="tile"><img src="assets/customers/food-08-khoshgovar.png" alt=""></div><div class="tile"><img src="assets/customers/food-09-202-food.png" alt=""></div><div class="tile"><img src="assets/customers/food-10-telavang.png" alt=""></div><div class="tile"><img src="assets/customers/food-11-tohfe-food.png" alt=""></div><div class="tile"><img src="assets/customers/food-12-vitana.png" alt=""></div><div class="tile"><img src="assets/customers/food-13-miva.png" alt=""></div><div class="tile"><img src="assets/customers/food-14-chika.png" alt=""></div><div class="tile"><img src="assets/customers/food-15-delester.png" alt=""></div><div class="tile"><img src="assets/customers/food-16-doogh-abali.png" alt=""></div><div class="tile"><img src="assets/customers/food-17-somaye.png" alt=""></div><div class="tile"><img src="assets/customers/food-18-paknaz.png" alt=""></div><div class="tile"><img src="assets/customers/food-01-haraz.png" alt=""></div><div class="tile"><img src="assets/customers/food-02-pak-dairy.png" alt=""></div><div class="tile"><img src="assets/customers/food-03-damavand.png" alt=""></div><div class="tile"><img src="assets/customers/food-04-coca-cola.png" alt=""></div><div class="tile"><img src="assets/customers/food-05-behnoosh.png" alt=""></div><div class="tile"><img src="assets/customers/food-06-alima.png" alt=""></div><div class="tile"><img src="assets/customers/food-07-mahsham.png" alt=""></div><div class="tile"><img src="assets/customers/food-08-khoshgovar.png" alt=""></div><div class="tile"><img src="assets/customers/food-09-202-food.png" alt=""></div><div class="tile"><img src="assets/customers/food-10-telavang.png" alt=""></div><div class="tile"><img src="assets/customers/food-11-tohfe-food.png" alt=""></div><div class="tile"><img src="assets/customers/food-12-vitana.png" alt=""></div><div class="tile"><img src="assets/customers/food-13-miva.png" alt=""></div><div class="tile"><img src="assets/customers/food-14-chika.png" alt=""></div><div class="tile"><img src="assets/customers/food-15-delester.png" alt=""></div><div class="tile"><img src="assets/customers/food-16-doogh-abali.png" alt=""></div><div class="tile"><img src="assets/customers/food-17-somaye.png" alt=""></div><div class="tile"><img src="assets/customers/food-18-paknaz.png" alt=""></div></div></div></div>
-<div class="row"><div class="lab">انرژی، معدن و صنایع فلزی</div><div class="marquee"><div class="track" style="--dur:103s"><div class="tile"><img src="assets/customers/energy-01-saba-energy.png" alt=""></div><div class="tile"><img src="assets/customers/energy-02-chador-maloo.png" alt=""></div><div class="tile"><img src="assets/customers/energy-03-persi-gas.png" alt=""></div><div class="tile"><img src="assets/customers/energy-04-foolad-saeb.png" alt=""></div><div class="tile"><img src="assets/customers/energy-05-abadan.png" alt=""></div><div class="tile"><img src="assets/customers/energy-06-mashiz.png" alt=""></div><div class="tile"><img src="assets/customers/energy-08-saam.png" alt=""></div><div class="tile"><img src="assets/customers/energy-09-fanavaran.png" alt=""></div><div class="tile"><img src="assets/customers/energy-10-padide-kavosh.png" alt=""></div><div class="tile"><img src="assets/customers/energy-11-ghadir.png" alt=""></div><div class="tile"><img src="assets/customers/energy-12-almahdi-alimnium.png" alt=""></div><div class="tile"><img src="assets/customers/energy-13-laleh.png" alt=""></div><div class="tile"><img src="assets/customers/energy-14-yaghoot-sanat-tabriz.png" alt=""></div><div class="tile"><img src="assets/customers/energy-15-mehr.png" alt=""></div><div class="tile"><img src="assets/customers/energy-16-resana.png" alt=""></div><div class="tile"><img src="assets/customers/energy-17-simia-cable.png" alt=""></div><div class="tile"><img src="assets/customers/energy-18-dorpad-tabriz.png" alt=""></div><div class="tile"><img src="assets/customers/energy-01-saba-energy.png" alt=""></div><div class="tile"><img src="assets/customers/energy-02-chador-maloo.png" alt=""></div><div class="tile"><img src="assets/customers/energy-03-persi-gas.png" alt=""></div><div class="tile"><img src="assets/customers/energy-04-foolad-saeb.png" alt=""></div><div class="tile"><img src="assets/customers/energy-05-abadan.png" alt=""></div><div class="tile"><img src="assets/customers/energy-06-mashiz.png" alt=""></div><div class="tile"><img src="assets/customers/energy-08-saam.png" alt=""></div><div class="tile"><img src="assets/customers/energy-09-fanavaran.png" alt=""></div><div class="tile"><img src="assets/customers/energy-10-padide-kavosh.png" alt=""></div><div class="tile"><img src="assets/customers/energy-11-ghadir.png" alt=""></div><div class="tile"><img src="assets/customers/energy-12-almahdi-alimnium.png" alt=""></div><div class="tile"><img src="assets/customers/energy-13-laleh.png" alt=""></div><div class="tile"><img src="assets/customers/energy-14-yaghoot-sanat-tabriz.png" alt=""></div><div class="tile"><img src="assets/customers/energy-15-mehr.png" alt=""></div><div class="tile"><img src="assets/customers/energy-16-resana.png" alt=""></div><div class="tile"><img src="assets/customers/energy-17-simia-cable.png" alt=""></div><div class="tile"><img src="assets/customers/energy-18-dorpad-tabriz.png" alt=""></div></div></div></div>
-<div class="row"><div class="lab">پخش، توزیع و خرده‌فروشی</div><div class="marquee"><div class="track" style="--dur:79s"><div class="tile"><img src="assets/customers/dist-01-behin-pakhsh.png" alt=""></div><div class="tile"><img src="assets/customers/dist-02-dana-pakhsh.png" alt=""></div><div class="tile"><img src="assets/customers/dist-03-aysan-pakhsh.png" alt=""></div><div class="tile"><img src="assets/customers/dist-04-pak.png" alt=""></div><div class="tile"><img src="assets/customers/dist-05-telavang-pakhsh.png" alt=""></div><div class="tile"><img src="assets/customers/dist-06-salamat-pakhsh.png" alt=""></div><div class="tile"><img src="assets/customers/dist-07-taban-pakhsh-salamat.png" alt=""></div><div class="tile"><img src="assets/customers/dist-08-sara-tel.png" alt=""></div><div class="tile"><img src="assets/customers/dist-09-tara.png" alt=""></div><div class="tile"><img src="assets/customers/dist-10-gerad.png" alt=""></div><div class="tile"><img src="assets/customers/dist-11-maral.png" alt=""></div><div class="tile"><img src="assets/customers/dist-12-badr.png" alt=""></div><div class="tile"><img src="assets/customers/dist-13-arvand.png" alt=""></div><div class="tile"><img src="assets/customers/dist-01-behin-pakhsh.png" alt=""></div><div class="tile"><img src="assets/customers/dist-02-dana-pakhsh.png" alt=""></div><div class="tile"><img src="assets/customers/dist-03-aysan-pakhsh.png" alt=""></div><div class="tile"><img src="assets/customers/dist-04-pak.png" alt=""></div><div class="tile"><img src="assets/customers/dist-05-telavang-pakhsh.png" alt=""></div><div class="tile"><img src="assets/customers/dist-06-salamat-pakhsh.png" alt=""></div><div class="tile"><img src="assets/customers/dist-07-taban-pakhsh-salamat.png" alt=""></div><div class="tile"><img src="assets/customers/dist-08-sara-tel.png" alt=""></div><div class="tile"><img src="assets/customers/dist-09-tara.png" alt=""></div><div class="tile"><img src="assets/customers/dist-10-gerad.png" alt=""></div><div class="tile"><img src="assets/customers/dist-11-maral.png" alt=""></div><div class="tile"><img src="assets/customers/dist-12-badr.png" alt=""></div><div class="tile"><img src="assets/customers/dist-13-arvand.png" alt=""></div></div></div></div>
-<div class="row"><div class="lab">صنعتی و تولیدی</div><div class="marquee"><div class="track" style="--dur:73s"><div class="tile"><img src="assets/customers/ind-01-pakshooma.png" alt=""></div><div class="tile"><img src="assets/customers/ind-02-clever.png" alt=""></div><div class="tile"><img src="assets/customers/ind-03-depoint.png" alt=""></div><div class="tile"><img src="assets/customers/ind-04-parmidaa.png" alt=""></div><div class="tile"><img src="assets/customers/ind-05-pak-choob.png" alt=""></div><div class="tile"><img src="assets/customers/ind-06-noritaze.png" alt=""></div><div class="tile"><img src="assets/customers/ind-01-pakshooma.png" alt=""></div><div class="tile"><img src="assets/customers/ind-02-clever.png" alt=""></div><div class="tile"><img src="assets/customers/ind-03-depoint.png" alt=""></div><div class="tile"><img src="assets/customers/ind-04-parmidaa.png" alt=""></div><div class="tile"><img src="assets/customers/ind-05-pak-choob.png" alt=""></div><div class="tile"><img src="assets/customers/ind-06-noritaze.png" alt=""></div><div class="tile"><img src="assets/customers/ind-01-pakshooma.png" alt=""></div><div class="tile"><img src="assets/customers/ind-02-clever.png" alt=""></div><div class="tile"><img src="assets/customers/ind-03-depoint.png" alt=""></div><div class="tile"><img src="assets/customers/ind-04-parmidaa.png" alt=""></div><div class="tile"><img src="assets/customers/ind-05-pak-choob.png" alt=""></div><div class="tile"><img src="assets/customers/ind-06-noritaze.png" alt=""></div><div class="tile"><img src="assets/customers/ind-01-pakshooma.png" alt=""></div><div class="tile"><img src="assets/customers/ind-02-clever.png" alt=""></div><div class="tile"><img src="assets/customers/ind-03-depoint.png" alt=""></div><div class="tile"><img src="assets/customers/ind-04-parmidaa.png" alt=""></div><div class="tile"><img src="assets/customers/ind-05-pak-choob.png" alt=""></div><div class="tile"><img src="assets/customers/ind-06-noritaze.png" alt=""></div></div></div></div>
-<div class="row"><div class="lab">هلدینگ، سرمایه‌گذاری و نهادها</div><div class="marquee"><div class="track" style="--dur:61s"><div class="tile dark"><img src="assets/customers/hold-00-saba-energy-w.png" alt=""></div><div class="tile"><img src="assets/customers/hold-01-midhco.png" alt=""></div><div class="tile"><img src="assets/customers/hold-02-gft.png" alt=""></div><div class="tile"><img src="assets/customers/hold-03-darik.png" alt=""></div><div class="tile"><img src="assets/customers/hold-05-nahad-ketabkhane.png" alt=""></div><div class="tile dark"><img src="assets/customers/hold-00-saba-energy-w.png" alt=""></div><div class="tile"><img src="assets/customers/hold-01-midhco.png" alt=""></div><div class="tile"><img src="assets/customers/hold-02-gft.png" alt=""></div><div class="tile"><img src="assets/customers/hold-03-darik.png" alt=""></div><div class="tile"><img src="assets/customers/hold-05-nahad-ketabkhane.png" alt=""></div><div class="tile dark"><img src="assets/customers/hold-00-saba-energy-w.png" alt=""></div><div class="tile"><img src="assets/customers/hold-01-midhco.png" alt=""></div><div class="tile"><img src="assets/customers/hold-02-gft.png" alt=""></div><div class="tile"><img src="assets/customers/hold-03-darik.png" alt=""></div><div class="tile"><img src="assets/customers/hold-05-nahad-ketabkhane.png" alt=""></div><div class="tile dark"><img src="assets/customers/hold-00-saba-energy-w.png" alt=""></div><div class="tile"><img src="assets/customers/hold-01-midhco.png" alt=""></div><div class="tile"><img src="assets/customers/hold-02-gft.png" alt=""></div><div class="tile"><img src="assets/customers/hold-03-darik.png" alt=""></div><div class="tile"><img src="assets/customers/hold-05-nahad-ketabkhane.png" alt=""></div></div></div></div></div>
+	<div class="rows rv fade" style="--i:4"><div class="row"><div class="lab">غذایی، آشامیدنی و کالاهای مصرفی</div><div class="marquee"><div class="track" style="--dur:109s"><div class="tile"><img data-src="assets/customers/food-01-haraz.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-02-pak-dairy.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-03-damavand.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-04-coca-cola.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-05-behnoosh.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-06-alima.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-07-mahsham.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-08-khoshgovar.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-09-202-food.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-10-telavang.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-11-tohfe-food.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-12-vitana.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-13-miva.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-14-chika.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-15-delester.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-16-doogh-abali.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-17-somaye.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-18-paknaz.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-01-haraz.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-02-pak-dairy.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-03-damavand.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-04-coca-cola.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-05-behnoosh.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-06-alima.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-07-mahsham.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-08-khoshgovar.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-09-202-food.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-10-telavang.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-11-tohfe-food.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-12-vitana.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-13-miva.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-14-chika.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-15-delester.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-16-doogh-abali.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-17-somaye.png" alt=""></div><div class="tile"><img data-src="assets/customers/food-18-paknaz.png" alt=""></div></div></div></div>
+<div class="row"><div class="lab">انرژی، معدن و صنایع فلزی</div><div class="marquee"><div class="track" style="--dur:103s"><div class="tile"><img data-src="assets/customers/energy-01-saba-energy.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-02-chador-maloo.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-03-persi-gas.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-04-foolad-saeb.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-05-abadan.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-06-mashiz.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-08-saam.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-09-fanavaran.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-10-padide-kavosh.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-11-ghadir.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-12-almahdi-alimnium.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-13-laleh.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-14-yaghoot-sanat-tabriz.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-15-mehr.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-16-resana.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-17-simia-cable.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-18-dorpad-tabriz.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-01-saba-energy.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-02-chador-maloo.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-03-persi-gas.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-04-foolad-saeb.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-05-abadan.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-06-mashiz.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-08-saam.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-09-fanavaran.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-10-padide-kavosh.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-11-ghadir.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-12-almahdi-alimnium.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-13-laleh.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-14-yaghoot-sanat-tabriz.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-15-mehr.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-16-resana.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-17-simia-cable.png" alt=""></div><div class="tile"><img data-src="assets/customers/energy-18-dorpad-tabriz.png" alt=""></div></div></div></div>
+<div class="row"><div class="lab">پخش، توزیع و خرده‌فروشی</div><div class="marquee"><div class="track" style="--dur:79s"><div class="tile"><img data-src="assets/customers/dist-01-behin-pakhsh.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-02-dana-pakhsh.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-03-aysan-pakhsh.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-04-pak.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-05-telavang-pakhsh.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-06-salamat-pakhsh.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-07-taban-pakhsh-salamat.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-08-sara-tel.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-09-tara.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-10-gerad.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-11-maral.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-12-badr.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-13-arvand.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-01-behin-pakhsh.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-02-dana-pakhsh.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-03-aysan-pakhsh.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-04-pak.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-05-telavang-pakhsh.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-06-salamat-pakhsh.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-07-taban-pakhsh-salamat.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-08-sara-tel.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-09-tara.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-10-gerad.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-11-maral.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-12-badr.png" alt=""></div><div class="tile"><img data-src="assets/customers/dist-13-arvand.png" alt=""></div></div></div></div>
+<div class="row"><div class="lab">صنعتی و تولیدی</div><div class="marquee"><div class="track" style="--dur:73s"><div class="tile"><img data-src="assets/customers/ind-01-pakshooma.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-02-clever.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-03-depoint.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-04-parmidaa.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-05-pak-choob.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-06-noritaze.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-01-pakshooma.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-02-clever.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-03-depoint.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-04-parmidaa.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-05-pak-choob.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-06-noritaze.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-01-pakshooma.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-02-clever.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-03-depoint.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-04-parmidaa.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-05-pak-choob.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-06-noritaze.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-01-pakshooma.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-02-clever.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-03-depoint.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-04-parmidaa.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-05-pak-choob.png" alt=""></div><div class="tile"><img data-src="assets/customers/ind-06-noritaze.png" alt=""></div></div></div></div>
+<div class="row"><div class="lab">هلدینگ، سرمایه‌گذاری و نهادها</div><div class="marquee"><div class="track" style="--dur:61s"><div class="tile dark"><img data-src="assets/customers/hold-00-saba-energy-w.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-01-midhco.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-02-gft.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-03-darik.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-05-nahad-ketabkhane.png" alt=""></div><div class="tile dark"><img data-src="assets/customers/hold-00-saba-energy-w.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-01-midhco.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-02-gft.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-03-darik.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-05-nahad-ketabkhane.png" alt=""></div><div class="tile dark"><img data-src="assets/customers/hold-00-saba-energy-w.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-01-midhco.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-02-gft.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-03-darik.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-05-nahad-ketabkhane.png" alt=""></div><div class="tile dark"><img data-src="assets/customers/hold-00-saba-energy-w.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-01-midhco.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-02-gft.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-03-darik.png" alt=""></div><div class="tile"><img data-src="assets/customers/hold-05-nahad-ketabkhane.png" alt=""></div></div></div></div></div>
 </section>
 
 <!-- 04-lanes.html -->
@@ -488,17 +493,17 @@ body.mouse .navbtn{opacity:.85}
 		<div class="rule rv grow" style="--i:2"></div>
 	</div>
 	<!-- lane centres in loop-lanes: y = 420 / 570 / 720 / 870 -->
-	<div class="lanelab rv" style="--i:4;--c:var(--plex-l);top:286px"><img src="assets/logos/plex-fav-w.png" alt=""><div><div><span class="nm">پلکس</span> <span class="role">سامان‌دهی</span></div><div class="ds">خلأهای داده‌ای و فرایندی را پر می‌کند</div></div></div>
-	<div class="lanelab rv" style="--i:5;--c:var(--bi-l);top:436px"><img src="assets/logos/vitray-fav-w.png" alt=""><div><div><span class="nm">هوش تجاری</span> <span class="role">تحلیل</span></div><div class="ds">داده‌های پراکنده را تحلیل و تبدیل به بینش می‌کند</div></div></div>
-	<div class="lanelab rv" style="--i:6;--c:var(--pulse-l);top:586px"><img src="assets/logos/pulse-fav-w.png" alt=""><div><div><span class="nm">پالس</span> <span class="role">انتشار</span></div><div class="ds">نتایج را به‌صورت امن در سازمان منتشر می‌کند</div></div></div>
-	<div class="lanelab rv" style="--i:7;--c:var(--daana-l);top:736px"><img src="assets/logos/daana-fav-w.png" alt=""><div><div><span class="nm">دانا</span> <span class="role">پرسش و پاسخ</span></div><div class="ds">پلتفرم هوش مصنوعی و مدیریت دانش</div></div></div>
+	<div class="lanelab rv" style="--i:4;--c:var(--plex-l);top:286px"><img data-src="assets/logos/plex-fav-w.png" alt=""><div><div><span class="nm">پلکس</span> <span class="role">سامان‌دهی</span></div><div class="ds">خلأهای داده‌ای و فرایندی را پر می‌کند</div></div></div>
+	<div class="lanelab rv" style="--i:5;--c:var(--bi-l);top:436px"><img data-src="assets/logos/vitray-fav-w.png" alt=""><div><div><span class="nm">هوش تجاری</span> <span class="role">تحلیل</span></div><div class="ds">داده‌های پراکنده را تحلیل و تبدیل به بینش می‌کند</div></div></div>
+	<div class="lanelab rv" style="--i:6;--c:var(--pulse-l);top:586px"><img data-src="assets/logos/pulse-fav-w.png" alt=""><div><div><span class="nm">پالس</span> <span class="role">انتشار</span></div><div class="ds">نتایج را به‌صورت امن در سازمان منتشر می‌کند</div></div></div>
+	<div class="lanelab rv" style="--i:7;--c:var(--daana-l);top:736px"><img data-src="assets/logos/daana-fav-w.png" alt=""><div><div><span class="nm">دانا</span> <span class="role">پرسش و پاسخ</span></div><div class="ds">پلتفرم هوش مصنوعی و مدیریت دانش</div></div></div>
 </section>
 
 <!-- 05-plex-cover.html -->
 <section class="slide s-pcov" data-title="پلکس" data-sec="plex" data-loop="loop-plex" style="--c:var(--plex-l)">
 	<div class="pc">
 		<div class="no rv" style="--i:0">راهکار ۱ از ۴</div>
-		<div class="nmrow rv" style="--i:1"><img src="assets/logos/plex-fav-w.png" alt=""><div class="nm">پلکس</div></div>
+		<div class="nmrow rv" style="--i:1"><img data-src="assets/logos/plex-fav-w.png" alt=""><div class="nm">پلکس</div></div>
 		<div class="rule rv grow" style="--i:3"></div>
 		<h2 class="rv" style="--i:5">ساخت نرم‌افزارهای سازمانی،<br>بدون کدنویسی</h2>
 	</div>
@@ -516,7 +521,7 @@ body.mouse .navbtn{opacity:.85}
 				<div class="feat rv" style="--i:6"><div class="ic-b"><svg class="ic"><use href="#i-lock"/></svg></div><div><h3>سطوح دسترسی پیشرفته</h3></div></div>
 			</div>
 		</div>
-		<div class="screen rv" style="--i:2;margin-top:150px"><div class="ambient"><div class="frame"><div class="bar3"><i></i><i></i><i></i></div><img src="assets/screens/plex-app.jpg" alt="پورتال درخواست خرید ساخته‌شده با پلکس"></div></div></div>
+		<div class="screen rv" style="--i:2;margin-top:150px"><div class="ambient"><div class="frame"><div class="bar3"><i></i><i></i><i></i></div><img data-src="assets/screens/plex-app.jpg" width="1800" height="1125" alt="پورتال درخواست خرید ساخته‌شده با پلکس"></div></div></div>
 	</div>
 	<div class="sample">نمونهٔ نمایشی با داده‌های فرضی</div>
 </section>
@@ -539,7 +544,7 @@ body.mouse .navbtn{opacity:.85}
 <section class="slide s-pcov" data-title="هوش تجاری" data-sec="bi" data-loop="loop-bi" style="--c:var(--bi-l)">
 	<div class="pc">
 		<div class="no rv" style="--i:0">راهکار ۲ از ۴</div>
-		<div class="nmrow rv" style="--i:1"><img src="assets/logos/vitray-fav-w.png" alt=""><div class="nm">هوش تجاری</div></div>
+		<div class="nmrow rv" style="--i:1"><img data-src="assets/logos/vitray-fav-w.png" alt=""><div class="nm">هوش تجاری</div></div>
 		<div class="rule rv grow" style="--i:3"></div>
 		<h2 class="rv" style="--i:5">تصویر یکپارچه از<br>عملکرد سازمان</h2>
 	</div>
@@ -578,7 +583,7 @@ body.mouse .navbtn{opacity:.85}
 
 <!-- 11-bi-benefits.html -->
 <section class="slide s-ben" data-title="هوش تجاری · نتیجه" data-sec="bi">
-	<div class="ben-bg rv fade" style="--i:0"><img class="pan" src="assets/screens/financial-dashboard.jpg" alt=""></div>
+	<div class="ben-bg rv fade" style="--i:0"><img class="pan" data-src="assets/screens/financial-dashboard.jpg" alt=""></div>
 	<div class="ben-shade"></div>
 	<div class="pad">
 		<div class="kicker rv" style="--i:0;--k:var(--bi)"><span class="dot"></span>هوش تجاری · پس از استقرار</div>
@@ -648,7 +653,7 @@ body.mouse .navbtn{opacity:.85}
 <section class="slide s-pcov" data-title="پالس" data-sec="pulse" data-loop="loop-pulse" style="--c:var(--pulse-l)">
 	<div class="pc">
 		<div class="no rv" style="--i:0">راهکار ۳ از ۴</div>
-		<div class="nmrow rv" style="--i:1"><img src="assets/logos/pulse-fav-w.png" alt=""><div class="nm">پالس</div></div>
+		<div class="nmrow rv" style="--i:1"><img data-src="assets/logos/pulse-fav-w.png" alt=""><div class="nm">پالس</div></div>
 		<div class="rule rv grow" style="--i:3"></div>
 		<h2 class="rv" style="--i:5">پرتال فارسی برای<br><span class="en">Power BI Report Server</span></h2>
 	</div>
@@ -666,7 +671,7 @@ body.mouse .navbtn{opacity:.85}
 				<div class="feat rv more" style="--i:6"><div class="ic-b"><svg class="ic"><use href="#i-spark"/></svg></div><div><h3>و ده‌ها قابلیت دیگر…</h3></div></div>
 			</div>
 		</div>
-		<div class="screen rv" style="--i:2;margin-top:110px"><div class="ambient"><div class="frame"><div class="bar3"><i></i><i></i><i></i></div><img src="assets/screens/pulse-sales-dashboard.jpg" alt="پرتال پالس"></div></div></div>
+		<div class="screen rv" style="--i:2;margin-top:110px"><div class="ambient"><div class="frame"><div class="bar3"><i></i><i></i><i></i></div><img data-src="assets/screens/pulse-sales-dashboard.jpg" width="1800" height="1125" alt="پرتال پالس"></div></div></div>
 	</div>
 	<div class="sample">نمونهٔ نمایشی با داده‌های فرضی</div>
 </section>
@@ -721,7 +726,7 @@ body.mouse .navbtn{opacity:.85}
 <section class="slide s-pcov" data-title="دانا" data-sec="daana" data-loop="loop-daana" style="--c:var(--daana-l)">
 	<div class="pc">
 		<div class="no rv" style="--i:0">راهکار ۴ از ۴</div>
-		<div class="nmrow rv" style="--i:1"><img src="assets/logos/daana-fav-w.png" alt=""><div class="nm">دانا</div></div>
+		<div class="nmrow rv" style="--i:1"><img data-src="assets/logos/daana-fav-w.png" alt=""><div class="nm">دانا</div></div>
 		<div class="rule rv grow" style="--i:3"></div>
 		<h2 class="rv" style="--i:5">پرسش و پاسخ<br>با هوش مصنوعی</h2>
 	</div>
@@ -802,7 +807,7 @@ body.mouse .navbtn{opacity:.85}
 		<h2 class="rv" style="--i:1"><span>این یک تغییر سخت نیست،</span><br>یک شروع آسان است</h2>
 		<div class="rule rv grow" style="--i:4"></div>
 	</div>
-	<img class="endlogo rv fade" style="--i:10" src="assets/logos/vitray-logo-w-trim.png" alt="ویترای">
+	<img class="endlogo rv fade" style="--i:10" data-src="assets/logos/vitray-logo-w-trim.png" alt="ویترای">
 </section>
 
 </div></div>
@@ -852,7 +857,7 @@ body.mouse .navbtn{opacity:.85}
 		const img = document.createElement('img');
 		img.className = 'bg';
 		img.alt = '';
-		img.src = `assets/video/${id}.jpg`;
+		img.dataset.src = `assets/video/${id}.jpg`; // loaded by the progressive loader below
 		s.prepend(img);
 		const v = document.createElement('video');
 		v.className = 'bg';
@@ -866,18 +871,69 @@ body.mouse .navbtn{opacity:.85}
 		v.addEventListener('playing', () => v.classList.add('ready'));
 		img.after(v);
 	});
+	// ---- progressive loading ----
+	// Slide 1 loads straight away; everything else downloads in slide order in the background while the
+	// presenter talks: each slide's images first, then its loop as a whole file (blob), so it plays without
+	// buffering. The current slide always jumps the queue. From file:// (offline copy) fetch() is blocked,
+	// so loops stream from disk instead.
+	const canFetch = /^https?:$/.test(location.protocol);
+	const loopUrl = {}; // loop id → blob: URL once fully downloaded
+	const loopJob = {};
+	const streamed = new Set(); // loops already streaming directly (not downloaded twice)
+	const fetchLoop = (id) => (loopJob[id] ||= fetch(`assets/video/${id}.mp4`)
+		.then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
+		.then((b) => (loopUrl[id] = URL.createObjectURL(b)))
+		.catch(() => null));
+	const loadImgs = (s) => Promise.all([...s.querySelectorAll('img[data-src]')].map((im) => new Promise((res) => {
+		im.addEventListener('load', res, {once: true});
+		im.addEventListener('error', res, {once: true});
+		im.src = im.dataset.src;
+		im.removeAttribute('data-src');
+	})));
+	const ready = new Array(total).fill(false);
+	let pumping = false;
+	const prepare = async (i) => {
+		await loadImgs(slides[i]);
+		const id = slides[i].dataset.loop;
+		if (id && canFetch && !lite && !streamed.has(id)) await fetchLoop(id);
+		ready[i] = true;
+		const n = ready.filter(Boolean).length;
+		buf.style.width = `${(n / total) * 100}%`;
+		buf.classList.toggle('done', n === total);
+		if (i === cur + 1) syncVideos(); // hand the next slide its downloaded copy
+	};
+	const pump = async () => {
+		if (pumping) return;
+		pumping = true;
+		for (;;) {
+			let i = -1;
+			for (let k = 0; k < total; k++) { const j = (cur + k) % total; if (!ready[j]) { i = j; break; } }
+			if (i < 0) break;
+			await prepare(i);
+			if (i === 0) [300, 400, 500, 700, 800, 900].forEach((w) => document.fonts.load(`${w} 40px "Yekan Bakh"`));
+		}
+		pumping = false;
+	};
+
 	const syncVideos = () => {
 		slides.forEach((s, i) => {
 			const v = s.querySelector('video.bg');
 			if (!v) return;
+			const id = s.dataset.loop;
 			const d = i - cur;
 			if (lite) { v.pause(); return; }
 			if (d === 0) {
-				if (!v.getAttribute('src')) v.src = v.dataset.src;
+				if (!v.getAttribute('src')) {
+					if (!loopUrl[id]) streamed.add(id);
+					v.src = loopUrl[id] || v.dataset.src;
+				}
 				const p = v.play();
 				if (p) p.catch(() => {});
-			} else if (d === 1) { // warm up the next slide's loop
-				if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; }
+			} else if (d === 1) { // the next slide's loop: downloaded copy, or (offline) warm up from disk
+				if (!v.getAttribute('src')) {
+					if (loopUrl[id]) v.src = loopUrl[id];
+					else if (!canFetch || streamed.has(id)) { v.preload = 'auto'; v.src = v.dataset.src; }
+				}
 				v.pause();
 			} else if (Math.abs(d) > 2 && v.getAttribute('src')) { // free decoder memory on weaker machines
 				v.pause();
@@ -889,9 +945,10 @@ body.mouse .navbtn{opacity:.85}
 	};
 
 	// ---- chrome: progress bar + footer ----
-	stage.insertAdjacentHTML('beforeend', '<div class="foot"><div class="sec"><i></i><span></span></div><div class="num"></div></div><div class="chrome"><div class="bar"></div></div>');
+	stage.insertAdjacentHTML('beforeend', '<div class="foot"><div class="sec"><i></i><span></span></div><div class="num"></div></div><div class="chrome"><div class="buf"></div><div class="bar"></div></div>');
 	const foot = stage.querySelector('.foot');
 	const bar = stage.querySelector('.chrome .bar');
+	const buf = stage.querySelector('.chrome .buf');
 
 	// ---- navigation ----
 	let cur = -1;
@@ -924,8 +981,11 @@ body.mouse .navbtn{opacity:.85}
 		stage.classList.toggle('nofoot', s.classList.contains('nofoot'));
 		bar.style.width = `${((cur + 1) / total) * 100}%`;
 		if (!isStatic) history.replaceState(null, '', `#${cur + 1}`);
+		loadImgs(s); // the current slide never waits for the queue
 		syncVideos();
+		if (started) pump(); // queue continues from the new position
 	};
+	let started = false;
 	const next = () => {
 		const hidden = steps(slides[cur]).filter((e) => !e.classList.contains('shown'));
 		if (hidden.length) hidden[0].classList.add('shown');
@@ -994,8 +1054,11 @@ body.mouse .navbtn{opacity:.85}
 	});
 	addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n) go(n - 1, n - 1 < cur ? -1 : 1); });
 
+	if (isStatic) slides.forEach((s) => loadImgs(s)); // build.mjs thumbnails: everything at once
 	go((parseInt(location.hash.slice(1), 10) || 1) - 1);
-	window.deck = {go, total, get cur() { return cur; }};
+	// give the first slide the bandwidth for a moment, then download the rest in the background
+	setTimeout(() => { started = true; pump(); }, isStatic ? 0 : 1200);
+	window.deck = {go, total, get cur() { return cur; }, get ready() { return ready.filter(Boolean).length; }};
 })();
 
 </script>
