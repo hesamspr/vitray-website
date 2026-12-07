@@ -109,7 +109,7 @@ ssh -i deploy/keys/private-key-file.pem root@5.159.49.68 "nginx -t && systemctl 
 
 ## Known server quirks
 
-- **The server is not a git checkout** (`/var/www/vitrayco` has no `.git`; deploys are rsyncs of a local working tree). As of 2026-12 it runs code that is not on `main` (Daana in the nav and sitemap, Pixel hidden — close to branch `t3/daana-product-page-mockup`). Before a full rsync, diff with `rsync -azni --checksum …` and make sure everything live is committed, or you will revert it.
+- **The server is not a git checkout** (`/var/www/vitrayco` has no `.git`; deploys are rsyncs of a local working tree), so it can drift from `main` — e.g. when deployed from an unmerged branch. Before a full rsync, run the same command with `-n -i --checksum` and check that every source file it would change is one you meant to change. Old files are never deleted (no `--delete`), so leftovers such as `public/pulse video/` stay on the server.
 - **Never overwrite `data/contact-submissions.jsonl`** — it is the live contact-form store; exclude `data/` from full rsyncs.
 - **Static-only updates** (e.g. `public/Vitray Presentation/`): rsync just that folder (`-s --delete --iconv=utf-8-mac,utf-8`), then `pm2 restart vitrayco` — no build needed, but Next.js only serves new `public/` files after a restart.
 
