@@ -12,6 +12,7 @@ const staticRoutes: Array<{ path: string; priority: number; changeFrequency: Met
   { path: '/business-intelligence', priority: 1.0, changeFrequency: 'monthly' },
   { path: '/bi-software', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/bi-solution', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/bi-outsourcing', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/daana', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/pbi-download', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/plex', priority: 0.8, changeFrequency: 'monthly' },

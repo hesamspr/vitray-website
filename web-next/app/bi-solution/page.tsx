@@ -25,6 +25,7 @@ import {
   Zap,
   Layers3,
   Scale,
+  Handshake,
 } from 'lucide-react';
 import RadialOrbitalTimeline from '@/components/ui/radial-orbital-timeline';
 import { BiConsultationButton } from '@/components/ui/bi-consultation-button';
@@ -129,6 +130,13 @@ export async function BiSolutionPage() {
               >
                 <Scale size={13} />
                 کدام نرم‌افزار مناسب شماست؟
+              </Link>
+              <Link
+                href="/bi-outsourcing"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-white/60 hover:text-white hover:border-white/25 hover:bg-white/10 transition-colors"
+              >
+                <Handshake size={13} />
+                برون‌سپاری یا تیم داخلی؟
               </Link>
             </div>
           </Reveal>

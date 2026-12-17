@@ -28,7 +28,7 @@ export function getNavItems(t: (key: string) => string, lang?: Lang) {
       name: t('nav.solutions'),
       url: '/#products',
       icon: Package,
-      matchPrefixes: ['/bi-dashboards', '/bi-solution', '/plex', '/pulse', '/daana' /*, '/pixel'*/],
+      matchPrefixes: ['/bi-dashboards', '/bi-solution', '/bi-outsourcing', '/plex', '/pulse', '/daana' /*, '/pixel'*/],
       subItems: [
         { name: t('nav.bi'), url: '/bi-solution', icon: BiNavIcon },
         { name: t('nav.plex'), url: '/plex', icon: PlexNavIcon },
