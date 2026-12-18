@@ -1,16 +1,16 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
+import { useMotionValueEvent, useScroll } from 'motion/react'
 import { DaanaMark } from '@/components/ui/daana-mark'
 import { useTranslation } from '@/hooks/useTranslation'
 import { cn } from '@/lib/utils'
 
-/* The four products as one 2×2 jigsaw, assembled while the section is pinned.
-   Beats: 0 = empty frame (the organisation's four gaps), 1–4 = one piece per
-   product in data-path order (Plex → BI → Pulse → Daana), 5 = complete. */
+/* The four products as one 2×2 jigsaw: the board stays sticky while the copy scrolls
+   past it, and each product's piece lands as its block reaches the reading line
+   (data-path order: Plex → BI → Pulse → Daana). */
 
 type PieceDef = {
   id: 'plex' | 'bi' | 'pulse' | 'daana'
@@ -21,16 +21,18 @@ type PieceDef = {
   from: [number, number, number]
   logo: string | null
   href: string
+  /** number of puzzle_<id>_b<n> bullet keys in the locale files */
+  bullets: number
 }
 
 const PIECES: PieceDef[] = [
-  { id: 'plex', color: '#3B82F6', cell: [0, 0], from: [150, -120, 14], logo: '/product logos/plex fav white.png', href: '/plex' },
-  { id: 'bi', color: '#14B8A6', cell: [1, 0], from: [-170, -90, -12], logo: '/fav.png', href: '/bi-solution' },
-  { id: 'pulse', color: '#EA580C', cell: [0, 1], from: [160, 140, -10], logo: '/product logos/Pulse Fav W.png', href: '/pulse' },
-  { id: 'daana', color: '#8B5CF6', cell: [1, 1], from: [-150, 150, 12], logo: null, href: '/daana' },
+  { id: 'plex', color: '#3B82F6', cell: [0, 0], from: [150, -120, 14], logo: '/product logos/plex fav white.png', href: '/plex', bullets: 4 },
+  { id: 'bi', color: '#14B8A6', cell: [1, 0], from: [-170, -90, -12], logo: '/fav.png', href: '/bi-solution', bullets: 3 },
+  { id: 'pulse', color: '#EA580C', cell: [0, 1], from: [160, 140, -10], logo: '/product logos/Pulse Fav W.png', href: '/pulse', bullets: 4 },
+  { id: 'daana', color: '#8B5CF6', cell: [1, 1], from: [-150, 150, 12], logo: null, href: '/daana', bullets: 3 },
 ]
 
-const BEATS = 6
+const STEPS = 6 // intro, one per product, complete
 const VB = 560 // viewBox size
 const C = 200 // cell size
 const O = 80 // board offset inside the viewBox (room for pieces floating in)
@@ -100,91 +102,47 @@ function layout(rtl: boolean) {
   })
 }
 
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
-
 export function SolutionsPuzzle() {
   const { t, lang } = useTranslation()
   const rtl = lang !== 'en'
   const pieces = layout(rtl)
 
-  const trackRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] })
-  const [beat, setBeat] = useState(0)
-  useMotionValueEvent(scrollYProgress, 'change', (v) => setBeat(v * BEATS))
+  /* Ordinary page scroll: the copy column scrolls, the board sticks beside it (above it on
+     mobile). A step becomes active once its top crosses the reading line; every piece up to
+     the active step is placed. Steps: 0 = intro, 1–4 = one per product, 5 = complete. */
+  const stepRefs = useRef<(HTMLElement | null)[]>([])
+  const [active, setActive] = useState(0)
+  const { scrollY } = useScroll()
+  const update = () => {
+    const desktop = window.matchMedia('(min-width: 768px)').matches
+    const line = window.innerHeight * (desktop ? 0.55 : 0.72)
+    let a = 0
+    stepRefs.current.forEach((el, i) => {
+      if (el && el.getBoundingClientRect().top < line) a = i
+    })
+    setActive(a)
+  }
+  useMotionValueEvent(scrollY, 'change', update)
+  useEffect(() => {
+    const raf = requestAnimationFrame(update)
+    window.addEventListener('resize', update)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
 
-  const reduceMotion = useReducedMotion()
-
-  /** Scroll to the beat where piece i has landed and its story is showing. */
-  const goTo = (i: number) => {
-    const el = trackRef.current
-    if (!el) return
-    const top = el.getBoundingClientRect().top + window.scrollY
-    const range = el.offsetHeight - window.innerHeight
-    window.scrollTo({ top: top + (range * (i + 1.5)) / BEATS, behavior: reduceMotion ? 'auto' : 'smooth' })
+  const complete = active >= STEPS - 1
+  const focusIdx = active >= 1 && active <= PIECES.length ? active - 1 : -1
+  const stepRef = (i: number) => (el: HTMLElement | null) => {
+    stepRefs.current[i] = el
   }
 
-  const active = Math.min(BEATS - 1, Math.floor(beat))
-  const complete = beat >= BEATS - 1
-
   return (
-    <div ref={trackRef} className="relative h-[480vh] overflow-x-clip">
-      <div className="sticky top-0 grid h-[100svh] grid-cols-1 grid-rows-[minmax(0,40svh)_auto] content-start gap-2 pt-20 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:grid-rows-1 md:content-center md:items-center md:gap-10 md:pt-0">
-        {/* ── copy ── */}
-        <div className="relative order-2 h-[38svh] md:order-none md:h-[440px]">
-          <Step on={active === 0}>
-            <Badge>{t('home.solutions_badge')}</Badge>
-            <h2 className="mt-4 text-2xl font-bold tracking-tighter sm:text-3xl md:text-[40px] md:leading-[1.35]">
-              {t('home.puzzle_title')}
-            </h2>
-            <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground md:text-base md:leading-8">{t('home.puzzle_lead')}</p>
-          </Step>
-
-          {pieces.map((p, i) => (
-            <Step key={p.id} on={active === i + 1}>
-              <div className="flex items-center gap-3 font-display text-[15px]" style={{ color: p.color }}>
-                {t(`home.puzzle_${p.id}_num`)}
-                <span className="h-px w-11 opacity-60" style={{ background: p.color }} />
-              </div>
-              <p className="mt-4 text-xs text-slate-500 md:mt-5 md:text-[13px]">{t('home.puzzle_gap_label')}</p>
-              <h3 className="mt-1 text-xl font-bold text-slate-200 md:text-[26px]">{t(`home.puzzle_${p.id}_gap`)}</h3>
-              <p className="relative mt-3 hidden max-w-[420px] ps-4 text-[14.5px] leading-7 text-slate-500 md:block">
-                <span className="absolute inset-y-1.5 start-0 w-0.5 rounded bg-slate-700" />
-                {t(`home.puzzle_${p.id}_today`)}
-              </p>
-              <div
-                className="mt-4 max-w-[440px] rounded-2xl border px-4 py-3.5 md:mt-7 md:px-5 md:py-5"
-                style={{
-                  borderColor: `${p.color}66`,
-                  background: `linear-gradient(135deg, ${p.color}24, transparent 70%)`,
-                }}
-              >
-                <div className="flex items-center gap-2.5">
-                  <PieceLogo logo={p.logo} className="h-6 w-6" />
-                  <span className="font-display text-lg font-bold text-white md:text-[22px]">{t(`home.puzzle_${p.id}_name`)}</span>
-                  <span className="ms-auto rounded-full border px-2.5 py-0.5 text-xs" style={{ color: p.color, borderColor: `${p.color}73` }}>
-                    {t(`home.puzzle_${p.id}_verb`)}
-                  </span>
-                </div>
-                <p className="mt-2.5 text-[13.5px] leading-7 text-slate-300 md:text-[14.5px]">{t(`home.puzzle_${p.id}_body`)}</p>
-                <Link href={p.href} className="mt-2.5 inline-block border-b border-white/30 pb-0.5 text-[13px] text-white hover:border-white">
-                  {t('home.learn_more')}
-                </Link>
-              </div>
-            </Step>
-          ))}
-
-          <Step on={active === BEATS - 1}>
-            <Badge>{t('home.puzzle_final_badge')}</Badge>
-            <h2 className="mt-4 text-2xl font-bold tracking-tighter sm:text-3xl md:text-[40px] md:leading-[1.35]">
-              {t('home.puzzle_final_title')}
-            </h2>
-            <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground md:text-base md:leading-8">{t('home.puzzle_final_body')}</p>
-          </Step>
-        </div>
-
-        {/* ── board ── */}
-        <div className="relative mx-auto aspect-square h-full max-h-[40svh] md:h-auto md:max-h-[68svh] md:w-full" aria-hidden="true">
+    <div className="relative grid grid-cols-1 overflow-x-clip md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-12">
+      {/* ── board: sticky; first in the DOM so it sits above the copy on mobile ── */}
+      <div className="sticky top-14 z-10 -mx-4 flex h-[40svh] items-center justify-center bg-gradient-to-b from-background from-80% to-transparent px-4 pb-6 pt-2 md:top-0 md:order-2 md:mx-0 md:h-[100svh] md:self-start md:bg-none md:p-0">
+        <div className="relative aspect-square h-full md:h-auto md:w-full md:max-w-[min(100%,70svh)]" aria-hidden="true">
           {/* empty slots, labelled with the gap each product fills */}
           <svg viewBox={`0 0 ${VB} ${VB}`} className="absolute inset-0 h-full w-full overflow-visible">
             <defs>
@@ -196,10 +154,13 @@ export function SolutionsPuzzle() {
               <path key={p.id} d={p.d} clipPath="url(#pz-board)" fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth={1.2} strokeDasharray="5 7" />
             ))}
           </svg>
-          {pieces.map((p) => (
+          {pieces.map((p, i) => (
             <span
               key={p.id}
-              className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[10px] text-slate-600 md:text-[13px]"
+              className={cn(
+                'absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[10px] text-slate-600 transition-opacity duration-300 md:text-[13px]',
+                active >= i + 1 && 'opacity-0',
+              )}
               style={{ left: pct(p.cx), top: pct(p.cy) }}
             >
               {t(`home.puzzle_${p.id}_gap`)}
@@ -208,16 +169,15 @@ export function SolutionsPuzzle() {
 
           {/* pieces */}
           {pieces.map((p, i) => {
-            const local = clamp(beat - (i + 0.6))
-            const e = easeOut(clamp(local / 0.75))
-            const flash = clamp(1 - Math.abs(local - 0.85) * 6)
+            const placed = active >= i + 1
+            const dimmed = focusIdx !== -1 && focusIdx !== i
             return (
               <div
                 key={p.id}
-                className="absolute inset-0 will-change-transform"
+                className="absolute inset-0 will-change-transform motion-safe:transition-[transform,opacity] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{
-                  opacity: clamp(local * 3),
-                  transform: `translate(${pct(p.fromX * (1 - e))}, ${pct(p.fromY * (1 - e))}) rotate(${p.tilt * (1 - e)}deg)`,
+                  opacity: placed ? 1 : 0,
+                  transform: placed ? 'none' : `translate(${pct(p.fromX)}, ${pct(p.fromY)}) rotate(${p.tilt}deg)`,
                   transformOrigin: `${pct(p.cx)} ${pct(p.cy)}`,
                 }}
               >
@@ -232,7 +192,8 @@ export function SolutionsPuzzle() {
                     </linearGradient>
                   </defs>
                   <g clipPath="url(#pz-board)">
-                    <path d={p.d} fill={p.color} filter={`url(#pz-blur-${p.id})`} style={{ opacity: flash * 0.9 }} />
+                    {/* one-shot glow as the piece lands */}
+                    {placed && <path d={p.d} fill={p.color} filter={`url(#pz-blur-${p.id})`} className="opacity-0 motion-safe:animate-puzzle-land" />}
                     {complete && (
                       <path
                         d={p.d}
@@ -244,11 +205,13 @@ export function SolutionsPuzzle() {
                     )}
                     <path d={p.d} fill="#07080d" />
                     <path d={p.d} fill={`url(#pz-fill-${p.id})`} stroke={p.color} strokeWidth={1.6} strokeLinejoin="round" />
+                    {/* dims the pieces that aren't in focus; the solid backing above keeps the slot hidden */}
+                    <path d={p.d} fill="#07080d" className="transition-opacity duration-500" style={{ opacity: dimmed ? 0.55 : 0 }} />
                   </g>
                 </svg>
                 <div
-                  className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center"
-                  style={{ left: pct(p.cx), top: pct(p.cy) }}
+                  className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center transition-opacity duration-500"
+                  style={{ left: pct(p.cx), top: pct(p.cy), opacity: dimmed ? 0.45 : 1 }}
                 >
                   <PieceLogo logo={p.logo} className="h-5 w-5 md:h-8 md:w-8" />
                   <span className="mt-1 font-display text-sm font-bold leading-tight text-white md:mt-2 md:text-[21px]">{t(`home.puzzle_${p.id}_name`)}</span>
@@ -270,82 +233,69 @@ export function SolutionsPuzzle() {
             <Image src="/fav.png" alt="" width={32} height={32} className="h-1/2 w-1/2 object-contain" />
           </div>
         </div>
+      </div>
 
-        {/* product rail: progress per piece, and a shortcut to each product's beat */}
-        <nav
-          aria-label={t('home.solutions_badge')}
-          className="absolute inset-x-0 bottom-3 grid grid-cols-4 gap-1 md:bottom-8 md:gap-3"
-        >
-          {pieces.map((p, i) => {
-            const fill = clamp((beat - (i + 0.6)) / 0.75)
-            const reached = fill >= 1
-            const current = active === i + 1
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-current={current ? 'step' : undefined}
-                className="group relative rounded-xl px-1.5 pb-2 pt-3.5 text-start outline-none transition-colors hover:bg-white/[0.03] focus-visible:ring-1 focus-visible:ring-white/40 md:px-3 md:pb-3 md:pt-4"
-              >
-                {/* progress track */}
-                <span className="absolute inset-x-1.5 top-0 h-0.5 overflow-hidden rounded-full bg-white/[0.08] transition-colors group-hover:bg-white/[0.16] md:inset-x-3">
-                  <span
-                    className="block h-full rounded-full"
-                    style={{
-                      width: `${fill * 100}%`,
-                      background: p.color,
-                      boxShadow: current ? `0 0 12px 1px ${p.color}` : undefined,
-                    }}
-                  />
-                </span>
+      {/* ── copy: real blocks that scroll past the board ── */}
+      <div className="md:order-1">
+        <Step ref={stepRef(0)} on={active === 0}>
+          <Badge>{t('home.solutions_badge')}</Badge>
+          <h2 className="mt-4 text-2xl font-bold tracking-tighter sm:text-3xl md:text-[40px] md:leading-[1.35]">{t('home.puzzle_title')}</h2>
+          <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground md:text-base md:leading-8">{t('home.puzzle_lead')}</p>
+        </Step>
 
-                <span className="flex flex-col items-center gap-1.5 md:flex-row md:gap-2.5">
-                  <span
-                    className={cn(
-                      'grid h-6 w-6 shrink-0 place-items-center rounded-md border transition-all duration-300 md:h-8 md:w-8 md:rounded-lg',
-                      reached || current ? 'opacity-100' : 'border-white/[0.06] bg-white/[0.03] opacity-50 grayscale group-hover:opacity-90 group-hover:grayscale-0',
-                    )}
-                    style={reached || current ? { borderColor: `${p.color}59`, background: `${p.color}1f` } : undefined}
-                  >
-                    <PieceLogo logo={p.logo} className="h-3 w-3 md:h-4 md:w-4" />
-                  </span>
-                  <span className="min-w-0 text-center md:text-start">
-                    <span
-                      className={cn(
-                        'block whitespace-nowrap font-display text-[10.5px] font-bold leading-tight transition-colors md:truncate md:text-sm',
-                        current ? 'text-white' : reached ? 'text-slate-200' : 'text-slate-500 group-hover:text-slate-300',
-                      )}
-                    >
-                      {t(`home.puzzle_${p.id}_name`)}
-                    </span>
-                    <span
-                      className={cn('mt-0.5 hidden truncate text-[11.5px] leading-tight transition-colors md:block', !current && 'text-slate-600')}
-                      style={current ? { color: p.color } : undefined}
-                    >
-                      {t(`home.puzzle_${p.id}_num`)} · {t(`home.puzzle_${p.id}_verb`)}
-                    </span>
-                  </span>
+        {pieces.map((p, i) => (
+          <Step key={p.id} ref={stepRef(i + 1)} on={active === i + 1}>
+            <div className="flex items-center gap-3 font-display text-[15px]" style={{ color: p.color }}>
+              {t(`home.puzzle_${p.id}_num`)}
+              <span className="h-px w-11 opacity-60" style={{ background: p.color }} />
+            </div>
+            <div
+              className="mt-5 max-w-[460px] rounded-2xl border px-5 py-5 md:mt-6 md:px-6 md:py-6"
+              style={{ borderColor: `${p.color}66`, background: `linear-gradient(135deg, ${p.color}24, transparent 70%)` }}
+            >
+              <div className="flex items-center gap-3">
+                <PieceLogo logo={p.logo} className="h-7 w-7 md:h-8 md:w-8" />
+                <h3 className="font-display text-xl font-bold text-white md:text-[28px]">{t(`home.puzzle_${p.id}_name`)}</h3>
+                <span className="ms-auto rounded-full border px-2.5 py-0.5 text-xs" style={{ color: p.color, borderColor: `${p.color}73` }}>
+                  {t(`home.puzzle_${p.id}_verb`)}
                 </span>
-              </button>
-            )
-          })}
-        </nav>
+              </div>
+              <ul className="mt-4 space-y-2.5">
+                {Array.from({ length: p.bullets }, (_, k) => k + 1).map((n) => (
+                  <li key={n} className="flex items-start gap-3 text-sm leading-7 text-slate-300 md:text-[15px]">
+                    <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rotate-45 rounded-[1px]" style={{ background: p.color }} />
+                    {t(`home.puzzle_${p.id}_b${n}`)}
+                  </li>
+                ))}
+              </ul>
+              <Link href={p.href} className="mt-3 inline-block border-b border-white/30 pb-0.5 text-[13px] text-white hover:border-white">
+                {t('home.learn_more')}
+              </Link>
+            </div>
+          </Step>
+        ))}
+
+        <Step ref={stepRef(STEPS - 1)} on={active === STEPS - 1}>
+          <Badge>{t('home.puzzle_final_badge')}</Badge>
+          <h2 className="mt-4 text-2xl font-bold tracking-tighter sm:text-3xl md:text-[40px] md:leading-[1.35]">{t('home.puzzle_final_title')}</h2>
+          <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground md:text-base md:leading-8">{t('home.puzzle_final_body')}</p>
+        </Step>
       </div>
     </div>
   )
 }
 
-function Step({ on, children }: { on: boolean; children: React.ReactNode }) {
+function Step({ ref, on, children }: { ref: React.Ref<HTMLElement>; on: boolean; children: React.ReactNode }) {
   return (
-    <div
+    <section
+      ref={ref}
       className={cn(
-        'absolute inset-0 flex flex-col justify-start transition-all duration-500 ease-out md:justify-center',
-        on ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0',
+        'flex min-h-[60svh] flex-col justify-center py-10 transition-opacity duration-500 md:min-h-[85svh]',
+        on ? 'opacity-100' : 'opacity-30',
       )}
     >
       {children}
-    </div>
+    </section>
   )
 }
 

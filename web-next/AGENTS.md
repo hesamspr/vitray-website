@@ -29,3 +29,8 @@ Language is toggled client-side on a single URL (no `/en` routes), so true per-l
 # Committing & pushing
 
 When a change is finished and feels like a natural commit point, **ask the user** whether to commit and push to GitHub — do not commit or push automatically. Once they confirm, create the commit and push to the remote.
+
+# Marketing copy rules
+
+- Never describe the products as standalone or usable on their own: no «هر راهکار به‌تنهایی قابل استفاده است», «مستقل، اما مکمل», «به‌صورت مستقل نصب و استفاده می‌شود», "works on its own", "independent solutions" or any rewording of that idea. Present them as parts of one data cycle (ثبت → تحلیل → انتشار → پرسش). Technical uses of «مستقل» (e.g. Semantic Layer مستقل, per-customer instances) are fine.
+- Tone is formal and plain, not friendly or salesy: third person, no «شما»-led questions, no pain-point hooks. State what the product does.
